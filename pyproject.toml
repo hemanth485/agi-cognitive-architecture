@@ -12,3 +12,6 @@ license = {text = "MIT"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[project.scripts]
+agi-core = "agi_core.cli:main"
