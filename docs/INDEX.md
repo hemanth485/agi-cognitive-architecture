@@ -131,3 +131,4 @@ the catalogue cannot silently drift from the source.
 | [PERFORMANCE.md](PERFORMANCE.md) | Retrieval scaling/latency checks |
 | [RELEASE.md](RELEASE.md) | Release checklist and version consistency |
 | [SAFETY_EVAL.md](SAFETY_EVAL.md) | Prompt-injection/tool-firewall evaluation |
+| [ABLATIONS.md](ABLATIONS.md) | Retrieval (vector/BM25/hybrid) and firewall on/off ablation studies |
