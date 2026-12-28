@@ -148,7 +148,10 @@ class LegacyCompleteBackend(ChatBackend):
         self.model = getattr(backend, "name", "legacy")
         self._counter = 0
 
-    def chat(self, messages, tools=None, *, temperature=None, max_tokens=None):
+    def chat(self, messages: Sequence[ChatMessage],
+             tools: Optional[Sequence[ToolDefinition]] = None, *,
+             temperature: Optional[float] = None,
+             max_tokens: Optional[int] = None) -> ChatResponse:
         tools = list(tools or ())
         system = "\n\n".join(m.content for m in messages
                               if m.role == "system" and m.content)

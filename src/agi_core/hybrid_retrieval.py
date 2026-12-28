@@ -5,8 +5,11 @@ paraphrase; RRF fuses incompatible score scales by rank only. Evaluate with
 Recall@k / MRR / nDCG (see retrieval_metrics) rather than vibes.
 """
 from __future__ import annotations
-import math, re, unicodedata
+import math
+import re
+import unicodedata
 from collections import Counter, defaultdict
+from typing import Any
 from .vector_memory import VectorMemory
 
 def _tokens(text: str) -> list[str]:
@@ -57,10 +60,12 @@ class BM25Index:
                 f = tf.get(term, 0)
                 if not f: continue
                 dl = sum(tf.values())
-                scores[doc_id] += idf * f * (self.k1 + 1) / (f + self.k1 * (1 - self.b + self.b * dl / max(avg, 1e-9)))
+                denom = f + self.k1 * (1 - self.b + self.b * dl / max(avg, 1e-9))
+                scores[doc_id] += idf * f * (self.k1 + 1) / denom
         return sorted(scores.items(), key=lambda x: -x[1])[:k]
 
-def reciprocal_rank_fusion(rankings: list[list[str]], k: int = 60) -> list[tuple[str, float]]:
+def reciprocal_rank_fusion(rankings: list[list[str]],
+                           k: int = 60) -> list[tuple[str, float]]:
     if not math.isfinite(k) or k < 0:
         raise ValueError("k (RRF smoothing constant) must be finite and >= 0")
     scores = defaultdict(float)
@@ -88,7 +93,8 @@ class HybridRetriever:
         for doc in getattr(self.memory, "documents", []):
             self.bm25.add(str(doc.id), doc.text)
             self._texts[str(doc.id)] = doc.text
-    def add(self, text: str, doc_id: str | None = None, **metadata) -> str:
+    def add(self, text: str, doc_id: str | None = None,
+            **metadata: Any) -> str:
         doc_id = self.memory.add(text, metadata=metadata or None, doc_id=doc_id)
         # VectorMemory.add may return id or Document depending on version; normalise
         doc_id = getattr(doc_id, "id", doc_id)
@@ -99,7 +105,9 @@ class HybridRetriever:
         _tokens(query)  # type-check before either index sees it
         candidates = max(candidates, k)  # pool must be able to fill k slots
         vec = self.memory.search(query, k=candidates)
-        vec_ids = [str(getattr(r, "id", getattr(getattr(r, "document", None), "id", r))) for r in vec]
+        vec_ids = [str(getattr(r, "id",
+                               getattr(getattr(r, "document", None), "id", r)))
+                   for r in vec]
         bm_ids = [d for d, _ in self.bm25.search(query, k=candidates)]
         fused = reciprocal_rank_fusion([vec_ids, bm_ids])[:k]
         return [{"id": d, "score": s, "text": self._texts.get(d, "")} for d, s in fused]

@@ -5,8 +5,12 @@ Capture decision summaries, never secrets. Inspired by OpenTelemetry
 GenAI conventions without depending on them.
 """
 from __future__ import annotations
-import hashlib, re, time, uuid
+import hashlib
+import re
+import time
+import uuid
 from dataclasses import dataclass, field
+from typing import Any
 
 # Known credential shapes plus ``key=value`` / ``key: value`` assignments
 # for common secret names.  Deliberately requires the ``:``/``=`` so
@@ -50,7 +54,8 @@ class Span:
 class Tracer:
     def __init__(self):
         self.spans: list[Span] = []; self.audit: list[dict] = []
-    def span(self, name: str, trace_id: str | None = None, parent_id: str | None = None, **attrs) -> Span:
+    def span(self, name: str, trace_id: str | None = None,
+             parent_id: str | None = None, **attrs: Any) -> Span:
         s = Span(str(name), str(trace_id) if trace_id else uuid.uuid4().hex,
                  parent_id=parent_id,
                  attributes={k: _redact_value(v) for k, v in attrs.items()})
@@ -59,14 +64,16 @@ class Tracer:
         if span.end is None:  # finishing twice must not move end/status
             span.end = time.time(); span.status = status
         return span
-    def audit_event(self, actor: str, action: str, resource: str, result: str, trace_id: str = "") -> dict:
+    def audit_event(self, actor: str, action: str, resource: str,
+                    result: str, trace_id: str = "") -> dict:
         prev = self.audit[-1]["hash"] if self.audit else "genesis"
         # Every field is redacted, not just resource: a secret pasted
         # into actor/result would otherwise persist in the audit log.
         event = {"actor": redact(actor), "action": redact(action),
                  "resource": redact(resource), "result": redact(result),
                  "trace_id": redact(trace_id), "ts": time.time(), "prev": prev}
-        event["hash"] = hashlib.sha256(repr(sorted(event.items())).encode()).hexdigest()
+        event["hash"] = hashlib.sha256(
+            repr(sorted(event.items())).encode()).hexdigest()
         self.audit.append(event); return event
     def verify_audit_chain(self) -> bool:
         prev = "genesis"
@@ -74,7 +81,8 @@ class Tracer:
             if not isinstance(e, dict) or e.get("prev") != prev: return False
             body = {k: v for k, v in e.items() if k != "hash"}
             try:
-                digest = hashlib.sha256(repr(sorted(body.items())).encode()).hexdigest()
+                digest = hashlib.sha256(
+                    repr(sorted(body.items())).encode()).hexdigest()
             except Exception:
                 return False
             if digest != e.get("hash"): return False
@@ -84,4 +92,5 @@ class Tracer:
         tools = [s for s in self.spans if str(s.name).startswith("tool.")]
         return {"spans": len(self.spans), "tool_calls": len(tools),
                 "errors": sum(1 for s in self.spans if s.status != "ok"),
-                "audit_events": len(self.audit), "audit_chain_valid": self.verify_audit_chain()}
+                "audit_events": len(self.audit),
+                "audit_chain_valid": self.verify_audit_chain()}

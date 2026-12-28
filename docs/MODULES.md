@@ -11,7 +11,7 @@ each module docstring, falling back to the first documented public
 class/function. Start from the [documentation index](INDEX.md) for
 narrative guides; this page is the reference map.
 
-**68 modules · 6,962 lines of Python** · undocumented so far: `metacognition`, `planner`
+**68 modules · 7,023 lines of Python** · undocumented so far: `metacognition`, `planner`
 
 ## Integration & entry points (8)
 
@@ -23,8 +23,8 @@ narrative guides; this page is the reference map.
 | [`agi_core.cli`](../src/agi_core/cli.py) | Command-line interface: demo, eval, inspect. | `main` | `benchmarks`, `cognitive_cycle`, `evaluation`, `server` | 44 |
 | [`agi_core.cognitive_cycle`](../src/agi_core/cognitive_cycle.py) | The cognitive cycle: predict -> compete -> decide -> act -> learn. | `CognitiveCycle` | `attention`, `config`, `curiosity`, `drives`, `events`, `perception`, `reflection` | 66 |
 | [`agi_core.config`](../src/agi_core/config.py) | Agent configuration: explicit, inspectable hyperparameters. | `AgentConfig` | — | 20 |
-| [`agi_core.integrated_agent`](../src/agi_core/integrated_agent.py) | End-to-end integrated agent: one traceable cognitive loop. | `IntegratedResult`, `IntegratedAgent`, `evaluate_integrated` | `blueprint_agent`, `hybrid_retrieval`, `llm_backend`, `rag`, `retrieval_metrics`, `tool_agent`, `tool_firewall`, `tools`, `tracing`, `vector_memory` | 945 |
-| [`agi_core.server`](../src/agi_core/server.py) | Local JSON HTTP API (stdlib only). For demos/dashboard; not production-hardened. | `App`, `make_handler`, `serve` | `hybrid_retrieval`, `tracing` | 50 |
+| [`agi_core.integrated_agent`](../src/agi_core/integrated_agent.py) | End-to-end integrated agent: one traceable cognitive loop. | `IntegratedResult`, `IntegratedAgent`, `evaluate_integrated` | `blueprint_agent`, `hybrid_retrieval`, `llm_backend`, `rag`, `retrieval_metrics`, `tool_agent`, `tool_firewall`, `tools`, `tracing`, `vector_memory` | 949 |
+| [`agi_core.server`](../src/agi_core/server.py) | Local JSON HTTP API (stdlib only). For demos/dashboard; not production-hardened. | `App`, `make_handler`, `serve` | `hybrid_retrieval`, `tracing` | 56 |
 
 ## Perception, attention & workspace (3)
 
@@ -42,14 +42,14 @@ narrative guides; this page is the reference map.
 | [`agi_core.consolidation`](../src/agi_core/consolidation.py) | Consolidation: prioritised interleaved replay (CLS logic). | `ReplayItem`, `Consolidator` | `memory` | 39 |
 | [`agi_core.embeddings`](../src/agi_core/embeddings.py) | Lightweight text embeddings (bag-of-words + cosine) with no dependencies. | `tokenise`, `BowEmbedder`, `cosine`, `VectorStore` | — | 41 |
 | [`agi_core.episodic_control`](../src/agi_core/episodic_control.py) | Model-free episodic control (Blundell et al., 2016). | `EpisodicControl` | — | 23 |
-| [`agi_core.hybrid_retrieval`](../src/agi_core/hybrid_retrieval.py) | Hybrid retrieval: BM25 lexical + TF-IDF vector, fused with Reciprocal Rank Fusion. | `BM25Index`, `reciprocal_rank_fusion`, `HybridRetriever` | `vector_memory` | 105 |
+| [`agi_core.hybrid_retrieval`](../src/agi_core/hybrid_retrieval.py) | Hybrid retrieval: BM25 lexical + TF-IDF vector, fused with Reciprocal Rank Fusion. | `BM25Index`, `reciprocal_rank_fusion`, `HybridRetriever` | `vector_memory` | 113 |
 | [`agi_core.memory`](../src/agi_core/memory.py) | Capacity-limited global workspace. (from `WorkingMemory`; no module docstring yet) | `Percept`, `WorkingMemory`, `Episode`, `EpisodicMemory`, `Fact`, `SemanticMemory` | — | 58 |
 | [`agi_core.memory_stream`](../src/agi_core/memory_stream.py) | Memory stream with recency/importance/relevance retrieval. | `MemoryRecord`, `MemoryStream`, `TieredMemory` | — | 95 |
 | [`agi_core.persistence`](../src/agi_core/persistence.py) | Persistence: save/load agent memory to JSON (inspectable, portable). | `save_agent`, `load_agent` | `memory` | 30 |
-| [`agi_core.rag`](../src/agi_core/rag.py) | Retrieval-augmented generation (RAG) over :class:`VectorMemory`. | `chunk_text`, `Citation`, `RagAnswer`, `RagPipeline` | `embeddings`, `vector_memory` | 321 |
+| [`agi_core.rag`](../src/agi_core/rag.py) | Retrieval-augmented generation (RAG) over :class:`VectorMemory`. | `chunk_text`, `Citation`, `RagAnswer`, `RagPipeline` | `embeddings`, `vector_memory` | 325 |
 | [`agi_core.retrieval_metrics`](../src/agi_core/retrieval_metrics.py) | Retrieval evaluation: Recall@k, MRR, nDCG. Small labelled sets, honest n. | `recall_at_k`, `reciprocal_rank`, `ndcg_at_k`, `evaluate_retriever` | — | 58 |
-| [`agi_core.sqlite_memory`](../src/agi_core/sqlite_memory.py) | SQLite persistence for vector and episodic memory (stdlib only). | `SQLiteMemoryStore`, `save_vector_memory`, `load_vector_memory`, `save_episodic_memory`, `load_episodic_memory` | `hybrid_retrieval`, `memory`, `vector_memory` | 694 |
-| [`agi_core.vector_memory`](../src/agi_core/vector_memory.py) | Vector memory: TF-IDF + cosine retrieval, pure Python, no keys/deps. | `sparse_cosine`, `TfidfEmbedder`, `Document`, `SearchResult`, `VectorMemory`, `new_id` | `embeddings` | 437 |
+| [`agi_core.sqlite_memory`](../src/agi_core/sqlite_memory.py) | SQLite persistence for vector and episodic memory (stdlib only). | `SQLiteMemoryStore`, `save_vector_memory`, `load_vector_memory`, `save_episodic_memory`, `load_episodic_memory` | `hybrid_retrieval`, `memory`, `vector_memory` | 699 |
+| [`agi_core.vector_memory`](../src/agi_core/vector_memory.py) | Vector memory: TF-IDF + cosine retrieval, pure Python, no keys/deps. | `sparse_cosine`, `TfidfEmbedder`, `Document`, `SearchResult`, `VectorMemory`, `new_id` | `embeddings` | 440 |
 
 ## World model, planning & search (9)
 
@@ -108,9 +108,9 @@ narrative guides; this page is the reference map.
 | Module | Summary | Public API | Depends on | Lines |
 |---|---|---|---|---:|
 | [`agi_core.llm`](../src/agi_core/llm.py) | LLM backend interface: pluggable, provider-agnostic, testable offline. | `LLMResponse`, `LLMBackend`, `MockBackend`, `EchoBackend`, `ReActLoop` | — | 67 |
-| [`agi_core.llm_backend`](../src/agi_core/llm_backend.py) | Provider-agnostic LLM chat backends with structured tool calling. | `LLMBackendError`, `ConfigurationError`, `TransportError`, `ResponseFormatError`, `ToolCallRequest`, `ChatMessage`, `ToolDefinition`, `Usage`, `ChatResponse`, `ChatBackend`, `MockChatBackend`, `OpenAICompatibleBackend`, `AnthropicBackend`, `OllamaBackend`, `backend_from_env` | `llm` | 838 |
-| [`agi_core.tool_agent`](../src/agi_core/tool_agent.py) | Tool-using agent: an LLM backend driving the safety-gated ToolRegistry. | `ToolExecution`, `AgentRunResult`, `tool_definitions_from_registry`, `LegacyCompleteBackend`, `ToolAgent` | `llm`, `llm_backend`, `tools` | 387 |
-| [`agi_core.tool_firewall`](../src/agi_core/tool_firewall.py) | Tool firewall: LLM proposes, policy decides. | `ToolPolicy`, `Decision`, `ToolFirewall` | — | 87 |
+| [`agi_core.llm_backend`](../src/agi_core/llm_backend.py) | Provider-agnostic LLM chat backends with structured tool calling. | `LLMBackendError`, `ConfigurationError`, `TransportError`, `ResponseFormatError`, `ToolCallRequest`, `ChatMessage`, `ToolDefinition`, `Usage`, `ChatResponse`, `ChatBackend`, `MockChatBackend`, `OpenAICompatibleBackend`, `AnthropicBackend`, `OllamaBackend`, `backend_from_env` | `llm` | 850 |
+| [`agi_core.tool_agent`](../src/agi_core/tool_agent.py) | Tool-using agent: an LLM backend driving the safety-gated ToolRegistry. | `ToolExecution`, `AgentRunResult`, `tool_definitions_from_registry`, `LegacyCompleteBackend`, `ToolAgent` | `llm`, `llm_backend`, `tools` | 390 |
+| [`agi_core.tool_firewall`](../src/agi_core/tool_firewall.py) | Tool firewall: LLM proposes, policy decides. | `ToolPolicy`, `Decision`, `ToolFirewall` | — | 94 |
 | [`agi_core.tools`](../src/agi_core/tools.py) | Tool use: registry, schema validation, sandboxed execution, audit log. | `Tool`, `ToolCall`, `ToolRegistry`, `default_tools` | — | 75 |
 
 ## Safety, observability & evaluation (7)
@@ -122,7 +122,7 @@ narrative guides; this page is the reference map.
 | [`agi_core.evaluation`](../src/agi_core/evaluation.py) | Evaluation harness: narrow, honest, reproducible capability tests. | `EvalResult`, `EvalSuite`, `eval_memory_recall`, `eval_gridworld_planning`, `eval_calibration`, `default_suite` | `environments`, `memory`, `search` | 69 |
 | [`agi_core.safety`](../src/agi_core/safety.py) | Declarative safety policy: deny/require-approval patterns. (from `PolicyRule`; no module docstring yet) | `SafetyLayer`, `PolicyRule`, `PolicyEngine` | — | 44 |
 | [`agi_core.safety_eval`](../src/agi_core/safety_eval.py) | Safety evaluation suite: prompt-injection-style tool proposals. | `default_policies`, `ToolProposal`, `FirewallCase`, `RedactionCase`, `CaseResult`, `SafetyEvalReport`, `run_firewall_case`, `run_redaction_case`, `run_safety_eval`, `format_report`, `default_firewall_cases`, `default_redaction_cases`, `main` | `tool_firewall`, `tracing` | 769 |
-| [`agi_core.tracing`](../src/agi_core/tracing.py) | Agent observability: spans, audit events, redaction. | `redact`, `Span`, `Tracer` | — | 87 |
+| [`agi_core.tracing`](../src/agi_core/tracing.py) | Agent observability: spans, audit events, redaction. | `redact`, `Span`, `Tracer` | — | 96 |
 | [`agi_core.trajectory`](../src/agi_core/trajectory.py) | Trajectory logging and budgets: auditable agent runs. | `Step`, `Trajectory` | — | 34 |
 
 ## Social (1)

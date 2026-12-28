@@ -11,6 +11,7 @@ foundations and honest limitations.
 | You want to… | Read / run |
 |---|---|
 | See it work in a minute | [README](../README.md) quick start, then `agi-core demo` |
+| Learn it step by step | [TUTORIAL.md](TUTORIAL.md) + `examples/tutorial.py` (notebook-style, offline) |
 | Understand the design | [ARCHITECTURE.md](ARCHITECTURE.md), then [AGI_BLUEPRINT.md](AGI_BLUEPRINT.md) |
 | Find a specific module | [MODULES.md](MODULES.md) — generated catalogue of all `src/agi_core/` modules |
 | Run the end-to-end agent | [INTEGRATED_AGENT.md](INTEGRATED_AGENT.md) + `examples/integrated_demo.py` |
@@ -88,6 +89,7 @@ and internal dependencies.
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Design principles, the cognitive cycle, memory systems, safety, limitations |
 | [AGI_BLUEPRINT.md](AGI_BLUEPRINT.md) | Original design synthesis: configurator/executive, options, consolidation/replay, cost critic, generalisation evaluation |
 | [MODULES.md](MODULES.md) | **Generated** catalogue of every `src/agi_core/` module: summary, public API, internal dependencies, size |
+| [TUTORIAL.md](TUTORIAL.md) | Notebook-style walkthrough: install, agent, RAG, tools + firewall, benchmarks, dashboard, honest limits (`examples/tutorial.py`) |
 | [INTEGRATED_AGENT.md](INTEGRATED_AGENT.md) | The end-to-end traceable loop: retrieve → plan → tool + firewall → learn, result/evaluation/audit |
 | [LLM_INTEGRATION.md](LLM_INTEGRATION.md) | Provider-agnostic LLM access with structured tool calling (mock by default, key-free) |
 | [PERSISTENCE.md](PERSISTENCE.md) | JSON snapshots and the SQLite memory store (stdlib-only) |

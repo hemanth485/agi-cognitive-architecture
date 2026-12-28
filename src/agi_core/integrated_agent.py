@@ -45,7 +45,8 @@ from typing import Any, Callable, Iterable, Mapping, Optional, Sequence
 
 from .blueprint_agent import BlueprintAgent
 from .hybrid_retrieval import HybridRetriever
-from .llm_backend import MockChatBackend, ToolCallRequest
+from .llm_backend import (ChatMessage, MockChatBackend, ToolCallRequest,
+                          ToolDefinition)
 from .rag import RagPipeline
 from .retrieval_metrics import evaluate_retriever
 from .tool_agent import ToolAgent
@@ -126,7 +127,9 @@ def _default_mock_backend() -> MockChatBackend:
     language model; pass a real backend for real generation.
     """
 
-    def handler(messages, tools):
+    def handler(messages: Sequence[ChatMessage],
+                tools: Sequence[ToolDefinition]
+                ) -> str | list[ToolCallRequest]:
         tool_names = {t.name for t in tools}
         user_text = next((m.content for m in reversed(messages)
                           if m.role == "user"), "")
@@ -272,7 +275,8 @@ class _FirewallRegistry:
     def describe(self) -> list:
         return self._registry.describe()
 
-    def call(self, name, args=None, approved=False):
+    def call(self, name: str, args: Optional[Mapping] = None,
+             approved: bool = False) -> ToolCall:
         agent, registry, firewall = self._agent, self._registry, self._firewall
         args = dict(args or {})
         tool = registry.tools.get(name)
@@ -481,7 +485,7 @@ class IntegratedAgent:
     # -- memory / tool registration --------------------------------------
 
     def add_document(self, text: str, doc_id: Optional[str] = None,
-                     source: str = "document", **metadata) -> str:
+                     source: str = "document", **metadata: Any) -> str:
         """Index a document for hybrid retrieval and RAG; returns its id."""
         new_id = self.retriever.add(text, doc_id=doc_id, source=source,
                                     **metadata)
@@ -902,7 +906,7 @@ def _evaluate_cases(cases: Sequence[Mapping], make_agent: Callable) -> dict:
     if not n:
         return {"n": 0, "cases": []}
 
-    def mean(key):
+    def mean(key: str) -> Optional[float]:
         values = [c[key] for c in per_case if isinstance(c[key], (int, float))]
         return round(sum(values) / len(values), 4) if values else None
 

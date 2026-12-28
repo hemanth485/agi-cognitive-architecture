@@ -44,7 +44,8 @@ class Decision:
     requires_approval: bool = False
 
 class ToolFirewall:
-    def __init__(self, policies: list[ToolPolicy], max_risk: str = "write", total_budget: int = 50):
+    def __init__(self, policies: list[ToolPolicy],
+                 max_risk: str = "write", total_budget: int = 50) -> None:
         if max_risk not in RISK_ORDER:
             raise ValueError(f"max_risk must be one of {sorted(RISK_ORDER)}, "
                              f"got {max_risk!r}")
@@ -59,9 +60,13 @@ class ToolFirewall:
             self.policies[policy.name] = policy
         self.max_risk = max_risk; self.total_budget = total_budget
         self.calls: dict[str, int] = {}; self.total = 0; self.log: list[dict] = []
-    def check(self, tool: str, arguments: dict | None = None, approved: bool = False) -> Decision:
-        def deny(reason):
-            d = Decision(False, reason); self.log.append({"tool": tool, "allowed": False, "reason": reason}); return d
+    def check(self, tool: str, arguments: dict | None = None,
+              approved: bool = False) -> Decision:
+        def deny(reason: str) -> Decision:
+            d = Decision(False, reason)
+            self.log.append({"tool": tool, "allowed": False,
+                             "reason": reason})
+            return d
         if arguments is None:
             arguments = {}
         if not isinstance(arguments, Mapping):
@@ -69,9 +74,11 @@ class ToolFirewall:
         policy = self.policies.get(tool)
         if policy is None: return deny("tool not in workflow allowlist")
         if RISK_ORDER.get(policy.risk, 99) > RISK_ORDER[self.max_risk]:
-            return deny(f"risk tier {policy.risk} exceeds workflow max {self.max_risk}")
+            return deny(f"risk tier {policy.risk} exceeds "
+                        f"workflow max {self.max_risk}")
         if self.total >= self.total_budget: return deny("total tool-call budget exhausted")
-        if self.calls.get(tool, 0) >= policy.max_calls: return deny("per-tool call budget exhausted")
+        if self.calls.get(tool, 0) >= policy.max_calls:
+            return deny("per-tool call budget exhausted")
         if policy.allowed_arg_keys is not None and set(arguments) - policy.allowed_arg_keys:
             return deny("unexpected argument keys")
         # Keys count toward the cap too, not just values.

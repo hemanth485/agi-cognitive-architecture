@@ -319,7 +319,10 @@ class MockChatBackend(ChatBackend):
         self.calls: list = []
         self._call_counter = 0
 
-    def chat(self, messages, tools=None, *, temperature=None, max_tokens=None):
+    def chat(self, messages: Sequence[ChatMessage],
+             tools: Optional[Sequence[ToolDefinition]] = None, *,
+             temperature: Optional[float] = None,
+             max_tokens: Optional[int] = None) -> ChatResponse:
         _validate_sampling(temperature, max_tokens)
         messages = list(messages)
         self.calls.append({"messages": list(messages),
@@ -455,7 +458,7 @@ class _HttpChatBackend(ChatBackend):
                 f"base_url={self.base_url!r}, "
                 f"has_api_key={bool(self._api_key)})")
 
-    def describe(self):
+    def describe(self) -> dict:
         return {"provider": self.name, "model": self.model,
                 "base_url": self.base_url,
                 "has_api_key": bool(self._api_key)}
@@ -536,7 +539,10 @@ class OpenAICompatibleBackend(_HttpChatBackend):
                          api_key_env=api_key_env, require_key=require_key,
                          **kwargs)
 
-    def chat(self, messages, tools=None, *, temperature=None, max_tokens=None):
+    def chat(self, messages: Sequence[ChatMessage],
+             tools: Optional[Sequence[ToolDefinition]] = None, *,
+             temperature: Optional[float] = None,
+             max_tokens: Optional[int] = None) -> ChatResponse:
         _validate_sampling(temperature, max_tokens)
         payload: dict = {"model": self.model,
                          "messages": [self._serialize(m) for m in messages]}
@@ -621,7 +627,10 @@ class AnthropicBackend(_HttpChatBackend):
         self.anthropic_version = anthropic_version
         self.default_max_tokens = default_max_tokens
 
-    def chat(self, messages, tools=None, *, temperature=None, max_tokens=None):
+    def chat(self, messages: Sequence[ChatMessage],
+             tools: Optional[Sequence[ToolDefinition]] = None, *,
+             temperature: Optional[float] = None,
+             max_tokens: Optional[int] = None) -> ChatResponse:
         _validate_sampling(temperature, max_tokens)
         system, wire = self._serialize(messages)
         payload: dict = {"model": self.model, "messages": wire,
@@ -716,7 +725,10 @@ class OllamaBackend(_HttpChatBackend):
         kwargs.setdefault("api_key_env", None)
         super().__init__(model=model, base_url=base_url, **kwargs)
 
-    def chat(self, messages, tools=None, *, temperature=None, max_tokens=None):
+    def chat(self, messages: Sequence[ChatMessage],
+             tools: Optional[Sequence[ToolDefinition]] = None, *,
+             temperature: Optional[float] = None,
+             max_tokens: Optional[int] = None) -> ChatResponse:
         _validate_sampling(temperature, max_tokens)
         payload: dict = {"model": self.model, "stream": False,
                          "messages": [self._serialize(m) for m in messages]}

@@ -27,10 +27,10 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Iterable, Mapping, Optional
+from typing import Any, Iterable, Mapping, Optional
 
 from .embeddings import tokenise
-from .vector_memory import SearchResult, VectorMemory
+from .vector_memory import MetadataFilter, VectorMemory
 
 __all__ = [
     "Citation",
@@ -132,7 +132,7 @@ class RagPipeline:
     def __init__(
         self,
         memory: Optional[VectorMemory] = None,
-        backend=None,
+        backend: Optional[Any] = None,
         chunk_size: int = 500,
         overlap: int = 50,
         top_k: int = 4,
@@ -181,7 +181,8 @@ class RagPipeline:
         return ids
 
     # -- ingestion from the scaffold's own memory types ---------------
-    def ingest_memory_stream(self, stream, source: str = "memory_stream") -> list:
+    def ingest_memory_stream(self, stream: Any,
+                             source: str = "memory_stream") -> list:
         """Index every record of a ``memory_stream.MemoryStream``."""
         ids = []
         for record in stream.records:
@@ -192,7 +193,8 @@ class RagPipeline:
             }))
         return ids
 
-    def ingest_episodes(self, episodic, source: str = "episodic_memory") -> list:
+    def ingest_episodes(self, episodic: Any,
+                        source: str = "episodic_memory") -> list:
         """Index episodes from a ``memory.EpisodicMemory``."""
         ids = []
         for ep in episodic.episodes:
@@ -203,7 +205,8 @@ class RagPipeline:
             }))
         return ids
 
-    def ingest_facts(self, semantic, source: str = "semantic_memory") -> list:
+    def ingest_facts(self, semantic: Any,
+                     source: str = "semantic_memory") -> list:
         """Index facts from a ``memory.SemanticMemory``."""
         ids = []
         for fact in semantic.facts:
@@ -218,7 +221,7 @@ class RagPipeline:
     # -- retrieval / context ------------------------------------------
     def retrieve(self, question: str, k: Optional[int] = None,
                  min_score: Optional[float] = None,
-                 filter=None) -> list:
+                 filter: MetadataFilter = None) -> list:
         return self.memory.search(
             question,
             k=self.top_k if k is None else k,
@@ -258,7 +261,8 @@ class RagPipeline:
 
     # -- answering ------------------------------------------------------
     def answer(self, question: str, k: Optional[int] = None,
-               min_score: Optional[float] = None, filter=None) -> RagAnswer:
+               min_score: Optional[float] = None,
+               filter: MetadataFilter = None) -> RagAnswer:
         """Answer ``question`` from memory, with citations, or abstain."""
         if not question or not question.strip():
             raise ValueError("question must be a non-empty string")

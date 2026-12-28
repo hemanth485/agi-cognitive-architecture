@@ -5,8 +5,11 @@ POST /agent/step {observation, goal, actions}. Binds localhost by default.
 No auth — do not expose publicly without a reverse proxy and auth.
 """
 from __future__ import annotations
-import json, pkgutil
+import json
+import pkgutil
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any
+
 import agi_core
 from .hybrid_retrieval import HybridRetriever
 from .tracing import Tracer
@@ -19,7 +22,9 @@ class App:
         if method == "GET" and path == "/health":
             return 200, {"status": "ok", "version": agi_core.__version__}
         if method == "GET" and path == "/modules":
-            return 200, {"modules": sorted(m.name for m in pkgutil.iter_modules(agi_core.__path__))}
+            modules = sorted(m.name for m in
+                             pkgutil.iter_modules(agi_core.__path__))
+            return 200, {"modules": modules}
         if method == "POST" and path == "/documents":
             doc_id = self.retriever.add(str(body.get("text", "")), doc_id=body.get("id"))
             return 201, {"id": doc_id}
@@ -30,9 +35,9 @@ class App:
             return 200, self.tracer.summary()
         return 404, {"error": "not found"}
 
-def make_handler(app: App):
+def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
     class Handler(BaseHTTPRequestHandler):
-        def _reply(self, method):
+        def _reply(self, method: str) -> None:
             length = int(self.headers.get("Content-Length") or 0)
             raw = self.rfile.read(length) if length else b"{}"
             try: body = json.loads(raw or b"{}")
@@ -40,10 +45,11 @@ def make_handler(app: App):
             status, payload = app.handle(method, self.path.split("?")[0], body)
             data = json.dumps(payload).encode()
             self.send_response(status); self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(data))); self.end_headers(); self.wfile.write(data)
-        def do_GET(self): self._reply("GET")
-        def do_POST(self): self._reply("POST")
-        def log_message(self, *args): pass
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers(); self.wfile.write(data)
+        def do_GET(self) -> None: self._reply("GET")
+        def do_POST(self) -> None: self._reply("POST")
+        def log_message(self, *args: Any) -> None: pass
     return Handler
 
 def serve(host: str = "127.0.0.1", port: int = 8765) -> None:

@@ -115,7 +115,7 @@ class TfidfEmbedder:
     maximum weight rather than infinity).
     """
 
-    def __init__(self, stopwords=DEFAULT_STOPWORDS) -> None:
+    def __init__(self, stopwords: Optional[Iterable[str]] = DEFAULT_STOPWORDS) -> None:
         self.stopwords = frozenset(stopwords) if stopwords else frozenset()
         self.document_count = 0
         self._df: Counter = Counter()
@@ -242,7 +242,8 @@ class VectorMemory:
             reflects the current corpus even as documents come and go.
     """
 
-    def __init__(self, embedder=None, stopwords=DEFAULT_STOPWORDS) -> None:
+    def __init__(self, embedder: Optional[Any] = None,
+                 stopwords: Optional[Iterable[str]] = DEFAULT_STOPWORDS) -> None:
         self._custom_embedder = embedder
         self._stopwords = stopwords
         self._tfidf = TfidfEmbedder(stopwords=stopwords)
@@ -408,8 +409,9 @@ class VectorMemory:
                 "documents": [d.to_dict() for d in self._docs.values()]}
 
     @classmethod
-    def from_dict(cls, data: Mapping, embedder=None,
-                  stopwords=DEFAULT_STOPWORDS) -> "VectorMemory":
+    def from_dict(cls, data: Mapping, embedder: Optional[Any] = None,
+                  stopwords: Optional[Iterable[str]] = DEFAULT_STOPWORDS
+                  ) -> "VectorMemory":
         mem = cls(embedder=embedder, stopwords=stopwords)
         for entry in data.get("documents", []):
             doc = Document.from_dict(entry)
@@ -426,8 +428,9 @@ class VectorMemory:
         return path
 
     @classmethod
-    def load(cls, path: Union[str, Path], embedder=None,
-             stopwords=DEFAULT_STOPWORDS) -> "VectorMemory":
+    def load(cls, path: Union[str, Path], embedder: Optional[Any] = None,
+             stopwords: Optional[Iterable[str]] = DEFAULT_STOPWORDS
+             ) -> "VectorMemory":
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         return cls.from_dict(data, embedder=embedder, stopwords=stopwords)
 

@@ -52,7 +52,7 @@ import threading
 import time
 import uuid
 from pathlib import Path
-from typing import Iterable, Mapping, Optional, Union
+from typing import Any, Iterable, Mapping, Optional, Union
 
 from .hybrid_retrieval import HybridRetriever
 from .memory import Episode, EpisodicMemory
@@ -455,8 +455,9 @@ class SQLiteMemoryStore:
         """
         return self.save_documents(memory.documents, replace=replace)
 
-    def load_vector_memory(self, embedder=None,
-                           stopwords=DEFAULT_STOPWORDS) -> VectorMemory:
+    def load_vector_memory(self, embedder: Optional[Any] = None,
+                           stopwords: Optional[Iterable[str]] = DEFAULT_STOPWORDS
+                           ) -> VectorMemory:
         """Rebuild a ``VectorMemory`` from the stored documents.
 
         Ids, metadata and ``created_at`` are preserved; TF-IDF
@@ -495,7 +496,9 @@ class SQLiteMemoryStore:
                     "VALUES (?, ?, ?, ?, ?)", row)
             return int(cursor.lastrowid)
 
-    def save_episodes(self, episodes, *, replace: bool = False) -> int:
+    def save_episodes(self, episodes: Union[EpisodicMemory,
+                                            Iterable[Episode]], *,
+                      replace: bool = False) -> int:
         """Persist episodes from an ``EpisodicMemory`` or an iterable
         of ``Episode``; returns how many were saved.
 
@@ -672,8 +675,10 @@ def save_vector_memory(memory: VectorMemory, path: Union[str, Path], *,
         return store.save_vector_memory(memory, replace=replace)
 
 
-def load_vector_memory(path: Union[str, Path], embedder=None,
-                       stopwords=DEFAULT_STOPWORDS) -> VectorMemory:
+def load_vector_memory(path: Union[str, Path],
+                       embedder: Optional[Any] = None,
+                       stopwords: Optional[Iterable[str]] = DEFAULT_STOPWORDS
+                       ) -> VectorMemory:
     """Load the documents at ``path`` as a ``VectorMemory``."""
     with SQLiteMemoryStore(path) as store:
         return store.load_vector_memory(embedder=embedder,
