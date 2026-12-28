@@ -1,18 +1,16 @@
 # Contributing
 
-Thanks for your interest. This is a research scaffold: small,
-testable mechanisms over grand claims.
+Thanks for helping build inspectable agent research.
 
 ## Setup
 ```bash
-python -m venv .venv && .venv/bin/pip install -e . pytest
-.venv/bin/python -m pytest
+git clone https://github.com/hemanth485/agi-cognitive-architecture
+cd agi-cognitive-architecture
+PYTHONPATH=src python -m pytest -q  # or: pip install -e .[dev]
 ```
 
-## Guidelines
-- Every new module needs tests and a docstring citing its research
-  source (add it to docs/RESEARCH.md).
-- Keep modules replaceable behind small interfaces.
-- No capability claims without a reproducible evaluation task,
-  sample size, and failure cases.
-- Safety checks are deterministic code, never only a prompt.
+## Rules
+- Honest claims only: no AGI-achieved, adoption, or benchmark hype without evidence.
+- New modules need tests + docs; keep dependencies optional and provider-agnostic.
+- No API keys or secrets in commits. Use environment variables.
+- Small, focused PRs with a clear research rationale and citations where relevant.

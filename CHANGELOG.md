@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (0.5.0)
+- Provider-agnostic LLM backends (OpenAI-compatible, Anthropic, Ollama, mock; env-only keys)
+- Tool-using agent with safety/audit, vector memory (TF-IDF) + RAG with citations
+- Static web dashboard, reproducible benchmark runner (results JSON/Markdown)
+- Community health files: CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue/PR templates
+
 ## 0.3.0
 - Memory stream (recency/importance/relevance) + tiered memory
 - ARC-style abstraction tasks + program-search solver

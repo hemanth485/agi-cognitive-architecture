@@ -21,10 +21,16 @@ from .consolidation import Consolidator
 from .cost_critic import CostCritic
 from .generalization import EvalCard
 from .blueprint_agent import BlueprintAgent
+from .llm_backend import ChatBackend, MockChatBackend, backend_from_env
+from .tool_agent import ToolAgent
+from .vector_memory import VectorMemory, TfidfEmbedder
+from .rag import RagPipeline
 
 __all__ = ["Agent","EpisodicMemory","SemanticMemory","WorkingMemory","Goal",
            "Planner","SafetyLayer","WorldModel","CognitiveCycle","AgentConfig",
            "AttentionMechanism","CuriosityModule","DriveSystem","QLearner",
            "DynaAgent","ToolRegistry","EvalSuite","default_suite","Configurator","Option",
-           "OptionLibrary","Consolidator","CostCritic","EvalCard","BlueprintAgent"]
-__version__ = "0.4.0"
+           "OptionLibrary","Consolidator","CostCritic","EvalCard","BlueprintAgent",
+           "ChatBackend","MockChatBackend","backend_from_env","ToolAgent",
+           "VectorMemory","TfidfEmbedder","RagPipeline"]
+__version__ = "0.5.0"

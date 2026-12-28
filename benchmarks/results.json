@@ -1,0 +1,58 @@
+{
+  "generated_at_unix": 1798464255.6681163,
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+  "repeats": 5,
+  "tasks": {
+    "memory_recall": {
+      "mean": 1.0,
+      "stdev": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "repeats": 5
+    },
+    "gridworld_planning": {
+      "mean": 1.0,
+      "stdev": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "repeats": 5
+    },
+    "calibration": {
+      "mean": 0.78,
+      "stdev": 0.0,
+      "min": 0.78,
+      "max": 0.78,
+      "repeats": 5
+    },
+    "bandit": {
+      "mean": 0.13,
+      "stdev": 0.0,
+      "min": 0.13,
+      "max": 0.13,
+      "repeats": 5
+    },
+    "abstraction": {
+      "mean": 1.0,
+      "stdev": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "repeats": 5
+    },
+    "false_belief": {
+      "mean": 1.0,
+      "stdev": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "repeats": 5
+    },
+    "safety_policy": {
+      "mean": 1.0,
+      "stdev": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "repeats": 5
+    }
+  },
+  "caveat": "Toy research tasks with small n; not evidence of AGI or general capability."
+}

@@ -35,8 +35,15 @@ agi-core demo          # one cognitive cycle, traced
 agi-core eval          # baseline evaluation suite
 agi-core modules       # list modules
 python examples/gridworld_learner.py   # Dyna agent: 87 -> 8 steps
+python examples/tool_agent_demo.py   # offline mock LLM + tools
+python examples/rag_demo.py          # vector memory + cited RAG
+python benchmarks/run_benchmarks.py  # reproducible results.md/json
 python -m pytest
 ```
+
+Dashboard: open `dashboard/index.html` locally (static, no CDN).
+LLM providers are optional and key-free by default (mock backend);
+see [docs/LLM_INTEGRATION.md](docs/LLM_INTEGRATION.md).
 
 ## Modules (`src/agi_core/`)
 

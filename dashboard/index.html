@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGI Cognitive Architecture — Dashboard</title>
+<meta name="description" content="Local, offline dashboard for the AGI Cognitive Architecture research scaffold: modules, vector-memory retrieval playground, and benchmark placeholders.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>AGI Cognitive Architecture</h1>
+    <p class="subtitle">Research scaffold dashboard · <span id="version"></span> · runs fully offline, no backend</p>
+  </div>
+  <button id="themeToggle" type="button" aria-label="Toggle light and dark theme">☀ Light</button>
+</header>
+
+<p class="notice" role="note">
+  <strong>Honest framing:</strong> this is a modular research scaffold, not a claim of
+  achieved AGI. Benchmark and memory panels use <strong>placeholder data</strong>
+  (<code>dashboard/data.js</code>) until you replace them with real evaluation output —
+  see <code>docs/DASHBOARD.md</code>. There is deliberately no aggregate “AGI score”.
+</p>
+
+<section class="cards" aria-label="Summary">
+  <div class="card"><span class="card-num" id="statModules">–</span><span class="card-label">modules</span></div>
+  <div class="card"><span class="card-num" id="statAreas">–</span><span class="card-label">areas</span></div>
+  <div class="card"><span class="card-num" id="statMemories">–</span><span class="card-label">memories indexed</span></div>
+  <div class="card"><span class="card-num" id="statBenchmarks">–</span><span class="card-label">benchmarks (placeholder)</span></div>
+</section>
+
+<section aria-labelledby="archHeading">
+  <h2 id="archHeading">Cognitive cycle</h2>
+  <div class="flow" aria-label="Architecture flow diagram">
+    <span>Perception</span><i>→</i><span>Attention / Workspace</span><i>→</i>
+    <span>Planner</span><i>→</i><span>Reasoner</span><i>→</i><span>Tools</span>
+    <i>·</i><span class="flow-alt">Vector Memory + RAG</span><i>·</i>
+    <span class="flow-alt">World Model</span><i>·</i><span class="flow-alt">Safety</span>
+  </div>
+</section>
+
+<section aria-labelledby="ragHeading">
+  <h2 id="ragHeading">Vector-memory retrieval playground</h2>
+  <p class="hint">
+    Same approach as <code>src/agi_core/vector_memory.py</code> — TF-IDF + cosine,
+    reimplemented in vanilla JS over the placeholder memories. Try
+    “freestyle swim intervals”, “marathon pace”, or something absent like
+    “stock market” to see abstention.
+  </p>
+  <form id="queryForm" class="query-row">
+    <label class="visually-hidden" for="queryInput">Memory query</label>
+    <input id="queryInput" type="search" placeholder="Ask memory… e.g. how to improve VO2 max"
+           autocomplete="off" value="freestyle swim intervals">
+    <button type="submit">Retrieve</button>
+  </form>
+  <p id="answerBox" class="answer" aria-live="polite"></p>
+  <ol id="results" class="results"></ol>
+</section>
+
+<section aria-labelledby="benchHeading">
+  <h2 id="benchHeading">Benchmarks <span class="badge">placeholder data</span></h2>
+  <p class="hint">Narrow capabilities with sample sizes — hover or tap a bar for detail.
+     Replace with real <code>EvalResult</code> output; never average these into one score.</p>
+  <canvas id="benchChart" width="960" height="340" role="img"
+          aria-label="Bar chart of placeholder benchmark values"></canvas>
+  <p id="benchDetail" class="hint" aria-live="polite">Select a bar…</p>
+  <div class="table-wrap">
+    <table id="benchTable">
+      <thead><tr><th>Benchmark</th><th>Metric</th><th>Value</th><th>n</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="modHeading">
+  <h2 id="modHeading">Modules</h2>
+  <div class="query-row">
+    <label class="visually-hidden" for="moduleSearch">Filter modules</label>
+    <input id="moduleSearch" type="search" placeholder="Filter modules… e.g. memory" autocomplete="off">
+    <label class="visually-hidden" for="areaSelect">Filter by area</label>
+    <select id="areaSelect"><option value="">All areas</option></select>
+  </div>
+  <p id="moduleCount" class="hint" aria-live="polite"></p>
+  <div id="moduleGrid" class="module-grid"></div>
+</section>
+
+<footer>
+  <p>Static files only — no CDN, no tracking, no network calls.
+     Open <code>dashboard/index.html</code> directly or serve the folder:
+     <code>python -m http.server --directory dashboard</code></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
