@@ -123,3 +123,17 @@ than memorised skill.
   `memory_stream.TieredMemory`; Park-style recency/importance/relevance
   retrieval in `memory_stream.MemoryStream`.
   https://arxiv.org/abs/2310.08560
+- Burda et al. (2019), Exploration by Random Network Distillation,
+  ICLR — novelty vs a fixed random network; avoids noisy-TV trap.
+  Implemented in `curiosity.RandomNetworkDistillation`.
+  https://arxiv.org/abs/1810.12894
+- Hafner et al. (2023), DreamerV3 — latent world model + imagination
+  training. https://arxiv.org/abs/2301.04104
+- Blundell et al. (2016), Model-Free Episodic Control — one-shot
+  Q^EC from best observed return. Implemented in `episodic_control.py`.
+  https://arxiv.org/abs/1606.04460
+- Guo et al. (2017), On Calibration of Modern Neural Networks, ICML —
+  ECE and temperature scaling. ECE in `metacognition.py`.
+  https://arxiv.org/abs/1706.04599
+- Morris et al. (2023), Levels of AGI — performance/generality/autonomy
+  scorecard, no single AGI score. https://arxiv.org/abs/2311.02462
