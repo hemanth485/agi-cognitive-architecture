@@ -1,44 +1,64 @@
 # AGI Cognitive Architecture
 
-An open-source research framework for building modular, inspectable general-intelligence agents.
+An open-source research framework for building modular, inspectable
+general-intelligence agents.
 
-> This is a research scaffold, not a claim of achieved AGI. It provides clean interfaces for perception, memory, world modelling, planning, reasoning, learning, tool use, evaluation, and safety so experiments can be compared honestly.
+> This is a research scaffold, not a claim of achieved AGI. It provides
+> clean interfaces for perception, attention, memory, world modelling,
+> planning, reasoning, learning, curiosity, tool use, multi-agent
+> coordination, evaluation, and safety so experiments can be compared
+> honestly. See [docs/RESEARCH.md](docs/RESEARCH.md) for cited
+> foundations and honest limitations.
 
 ## Architecture
 
 ```
-Perception -> Working Memory -> World Model -> Planner -> Reasoner
-     ^              |               |            |           |
-     |              v               v            v           v
-  Environment   Episodic Memory  Semantic Memory  Tools   Safety Layer
-                         \________ Learning / Evaluation ________/
+Perception -> Attention/Workspace -> Planner -> Reasoner -> Tools
+     ^              |                    |           |          |
+     |              v                    v           v          v
+  Environment   Episodic Memory     World Model   Safety    Audit log
+                    Semantic Memory  Procedural    Policy
+                         \__ Learning / Reflection / Evaluation __/
 ```
 
-Core ideas, informed by cognitive architectures (ACT-R, Soar, Global Workspace Theory), predictive processing, model-based reinforcement learning, and modern LLM-agent systems:
-
-- **Global workspace**: a bounded working memory that broadcasts salient information to specialist modules.
-- **Three memory systems**: working, episodic (what happened), semantic (what is known), plus procedural skills.
-- **World model**: predicts consequences of actions before execution.
-- **Hierarchical planning**: goals decompose into subgoals; plans are checked against safety constraints.
-- **Metacognition**: confidence estimation, uncertainty tracking, and self-evaluation.
-- **Safety by construction**: action allowlists, risk scoring, human-approval gates for high-risk actions.
-- **Evaluation harness**: task suites measuring generalisation, memory, planning, and calibration — not just benchmark scores.
+Design sources: Common Model of Cognition (ACT-R/Soar), Global
+Workspace Theory, predictive processing/active inference,
+complementary learning systems, model-based RL (Dyna), curiosity
+(Pathak et al.), and LLM-agent patterns (ReAct, Reflexion, Voyager,
+CoALA). Full citations in [docs/RESEARCH.md](docs/RESEARCH.md).
 
 ## Quick start
 
 ```bash
 python -m pip install -e .
-python examples/run_agent.py
+agi-core demo          # one cognitive cycle, traced
+agi-core eval          # baseline evaluation suite
+agi-core modules       # list modules
+python examples/gridworld_learner.py   # Dyna agent: 87 -> 8 steps
 python -m pytest
 ```
 
-## Layout
+## Modules (`src/agi_core/`)
 
-- `src/agi_core/` — core modules
-- `docs/ARCHITECTURE.md` — design rationale and research references
-- `docs/ROADMAP.md` — phased research roadmap
-- `examples/` — runnable demos
-- `tests/` — unit tests
+| Area | Modules |
+|---|---|
+| Perception & attention | `perception`, `attention`, `events` |
+| Memory | `memory`, `activation`, `embeddings`, `persistence` |
+| World & planning | `world_model`, `planner`, `htn`, `search` (BFS/A*/MCTS) |
+| Learning | `learning` (Q/Dyna/consolidation), `procedural`, `curriculum` |
+| Motivation | `drives`, `curiosity`, `goal_management`, `uncertainty` |
+| Reasoning | `reasoner`, `inference`, `predictive`, `theory_of_mind` |
+| Language & LLM | `language`, `llm` (backend interface + ReAct loop) |
+| Action | `tools` (registry + safety + audit), `safety` (policy engine) |
+| Social | `multi_agent`, `reflection` |
+| Integration | `agent`, `cognitive_cycle`, `config`, `cli` |
+| Evaluation | `evaluation`, `environments`, `metacognition` |
+
+## Evaluation philosophy
+
+Following Chollet (2019), we measure narrow capabilities with sample
+sizes (memory recall, planning solve rate, calibration) and compute
+**no aggregate "AGI score"**. Report where it fails.
 
 ## License
 MIT
