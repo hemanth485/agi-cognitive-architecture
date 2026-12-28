@@ -167,3 +167,53 @@ memory-stream ingestion.
   synthesised. Synthesis quality depends entirely on the backend you
   supply, and citations should still be checked.
 - Dashboard data is a static snapshot; nothing updates live.
+
+## Regenerating dashboard data (`dashboard/generate_data.py`)
+
+`dashboard/data.js` no longer needs hand-editing. The generator
+(stdlib only, no imports of `agi_core`, so it cannot execute project
+code) rebuilds it from three sources:
+
+| Field | Source |
+|---|---|
+| `benchmarks`, `benchmarkMeta` | `benchmarks/results.json` (from `benchmarks/run_benchmarks.py`) |
+| `modules` (`name`/`area`/`blurb`) | `src/agi_core/*.py`; blurbs from module docstrings, areas from a curated map in the generator (unknown modules land in `Other`, never dropped) |
+| `testCount`, `stats` | `tests/test_*.py`, counted with `ast` (module-level `test_*` functions and `Test*` methods; parametrised cases count once) |
+| `version` | `__version__` in `src/agi_core/__init__.py` |
+| `memories` | Illustrative samples for the retrieval playground, labelled as such — there is no measured source for them |
+
+```bash
+python benchmarks/run_benchmarks.py   # refresh benchmarks/results.json
+python dashboard/generate_data.py     # rewrite dashboard/data.js
+python dashboard/generate_data.py --format json   # or dashboard/data.json
+python dashboard/generate_data.py --stdout        # preview, write nothing
+PYTHONPATH=src python -m pytest tests/test_dashboard_data.py
+```
+
+Details worth knowing:
+
+- The output keeps the shape `app.js` already consumes
+  (`window.AGI_DASHBOARD_DATA` with `version`/`modules`/`memories`/
+  `benchmarks`) and adds `testCount`, `stats` and `benchmarkMeta`
+  (source, timestamp, Python/platform, repeats, caveat) for future
+  panels. Writes are atomic (temp file + rename).
+- `results.json` records only mean/stdev/min/max/repeats per task, so
+  metric labels come from a map in the generator mirroring
+  `agi_core.evaluation`/`agi_core.benchmarks`, and each row's `n` is
+  the number of repeated runs aggregated — not an invented per-run
+  sample size. Raw `rawMean`/`stdev`/`min`/`max` are kept alongside
+  the chart value.
+- The chart needs 0–1, higher-is-better values: `bandit` (mean regret,
+  lower is better) is published as `1 - mean_regret`, while
+  `calibration` already reports `1 - error`. A task whose mean does
+  not map into 0–1 makes the generator fail loudly rather than clamp
+  silently — add an explicit mapping in `generate_data.py` first. No
+  aggregate “AGI score” is computed.
+- Serialisation is `json.dumps` plus unicode-escaping of `<`, `>`,
+  `&`, U+2028 and U+2029, so a docstring or caveat containing
+  `</script>` cannot break out if the data is ever inlined into HTML;
+  the escapes round-trip losslessly in both JS and JSON output.
+- Until `dashboard/index.html`/`app.js` copy is updated, the page
+  still says “placeholder data” in its static text even after
+  regenerating with real benchmark output; the generated file's
+  header and `generatedNote` state the true provenance.
