@@ -137,3 +137,9 @@ than memorised skill.
   https://arxiv.org/abs/1706.04599
 - Morris et al. (2023), Levels of AGI — performance/generality/autonomy
   scorecard, no single AGI score. https://arxiv.org/abs/2311.02462
+
+## 0.5 additions
+- Provider-agnostic LLM abstraction: agent logic owns goals/tools/memory; transport owns provider formats, retries, usage. Syntactic normalisation does not guarantee semantic equivalence across models — evaluate per model.
+- Hybrid retrieval: BM25 (exact tokens) + vector (paraphrase) fused by Reciprocal Rank Fusion; evaluate Recall@k/MRR/nDCG on labelled cases before tuning generation.
+- Tool firewall: assume the model can be manipulated by untrusted context; allowlists, risk tiers, typed/validated arguments, budgets and approval gates live outside the model.
+- Observability: traces for causality, audit events for side effects, redaction at capture; decision summaries, not secrets or private chain-of-thought.
