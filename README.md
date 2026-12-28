@@ -62,3 +62,8 @@ sizes (memory recall, planning solve rate, calibration) and compute
 
 ## License
 MIT
+
+
+## AGI Blueprint (v0.4)
+
+See [docs/AGI_BLUEPRINT.md](docs/AGI_BLUEPRINT.md) for the original design synthesis: configurator/executive, options, consolidation/replay, cost critic, and generalisation evaluation — with honest limits on what helps toward AGI vs hype. Run `python examples/blueprint_demo.py`.
