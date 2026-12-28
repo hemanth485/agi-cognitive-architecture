@@ -105,6 +105,7 @@ and internal dependencies.
 | [SAFETY_EVAL.md](SAFETY_EVAL.md) | Prompt-injection/tool-firewall evaluation, including known gaps |
 | [ROADMAP.md](ROADMAP.md) | What is done, what is next, by version |
 | [RELEASE.md](RELEASE.md) | Release checklist and version consistency |
+| [AUDIT.md](AUDIT.md) | Final audit gate: examples and benchmarks run, dashboard files exist, no secrets (`scripts/final_audit.py`) |
 | [RELEASE_NOTES_0.5.0.md](RELEASE_NOTES_0.5.0.md) | 0.5.0 release notes: what shipped, evidence, known limits |
 | [COMMUNITY.md](COMMUNITY.md) | Issues, proposals and benchmark-result contributions |
 | [INDEX.md](INDEX.md) | This index: reading paths, architecture at a glance, repository map |

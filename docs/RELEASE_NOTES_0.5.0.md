@@ -26,7 +26,7 @@ otherwise.
 | Runtime dependencies | None declared; standard library only, offline by default |
 | Default LLM backend | Offline mock — no API key or network needed |
 | Modules | 68 modules · 7,023 lines of Python under `src/agi_core/` (including the package `__init__.py`; see the generated [module catalogue](MODULES.md)) |
-| Tests | 40 test files · 276 test functions under `tests/` |
+| Tests | 41 test files · 285 test functions under `tests/` |
 | Examples | 14 runnable offline demos under `examples/` |
 | Licence | MIT |
 
@@ -201,7 +201,7 @@ production search engine.
 
 ### Tests
 
-40 test files · 276 test functions, run with `python -m pytest`
+41 test files · 285 test functions, run with `python -m pytest`
 (pytest is the only dev dependency). Coverage is behavioural, one
 file per subsystem, and includes honesty guards: the README's
 framing and evidence table, the safety and ablation numbers quoted
