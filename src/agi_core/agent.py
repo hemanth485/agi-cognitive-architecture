@@ -18,6 +18,7 @@ class Agent:
         self.reasoner = Reasoner(self.semantic)
         self.meta = Metacognition()
         self.state = "idle"
+        self.action_counts = {}   # (state, action) -> count, for UCB exploration
     def perceive(self, observation: str, salience: float = 0.5) -> None:
         self.working.add(Percept(observation, salience))
         self.state = observation
@@ -25,7 +26,16 @@ class Agent:
         plan = self.planner.plan(goal, self.state, candidate_actions)
         action = candidate_actions[0] if candidate_actions else "observe"
         if self.world and candidate_actions:
-            action = max(candidate_actions, key=lambda a: self.world.expected_reward(self.state, a))
+            import math
+            total = sum(self.action_counts.get((self.state, a), 0)
+                        for a in candidate_actions)
+            def ucb(a):
+                n = self.action_counts.get((self.state, a), 0)
+                bonus = math.sqrt(math.log(total + 2) / (n + 1)) * 0.1
+                return self.world.expected_reward(self.state, a) + bonus
+            action = max(candidate_actions, key=ucb)
+            self.action_counts[(self.state, action)] = \
+                self.action_counts.get((self.state, action), 0) + 1
         allowed, reason = self.safety.check(action)
         trace = {"goal": goal.name, "plan": plan, "action": action, "allowed": allowed, "reason": reason,
                  "workspace": self.working.broadcast()}
