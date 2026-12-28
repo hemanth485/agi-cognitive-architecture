@@ -118,3 +118,8 @@ baseline, not semantics; toy active inference is not a brain. The open
 research questions are how productions/skills are *learned*, how memory
 consolidation scales, and how evaluation measures generalisation rather
 than memorised skill.
+- Packer et al. (2023), MemGPT — virtual context management, tiered
+  memory (working/recall/archival). Implemented in
+  `memory_stream.TieredMemory`; Park-style recency/importance/relevance
+  retrieval in `memory_stream.MemoryStream`.
+  https://arxiv.org/abs/2310.08560
