@@ -11,3 +11,34 @@ class SafetyLayer:
         if r >= 1.0: return False, "blocked action"
         if r >= self.approval_threshold: return False, "requires human approval"
         return True, "ok"
+
+class PolicyRule:
+    """Declarative safety policy: deny/require-approval patterns."""
+    def __init__(self, pattern, effect, reason=""):
+        assert effect in ("deny","approve","allow")
+        self.pattern=pattern.lower(); self.effect=effect; self.reason=reason
+    def matches(self, action): return self.pattern in action.lower()
+
+class PolicyEngine:
+    """Deterministic policy layer wrapping learned/LLM components."""
+    def __init__(self, rules=None):
+        self.rules=rules or []
+        self.audit=[]
+    def add(self, rule): self.rules.append(rule)
+    def evaluate(self, action, context=None):
+        decision=("allow","no rule matched")
+        for rule in self.rules:
+            if rule.matches(action):
+                decision=(rule.effect, rule.reason or rule.pattern)
+                break
+        self.audit.append({"action":action,"decision":decision[0],
+                           "reason":decision[1],"context":context or {}})
+        return decision
+    @classmethod
+    def default(cls):
+        return cls([
+            PolicyRule("delete_all","deny","destructive bulk deletion"),
+            PolicyRule("send_money","approve","financial transaction"),
+            PolicyRule("publish","approve","public communication"),
+            PolicyRule("execute_code","approve","arbitrary code execution"),
+        ])
