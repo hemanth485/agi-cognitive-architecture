@@ -19,3 +19,11 @@
 
 ## 0.1.0
 - Initial scaffold: memory, world model, planner, safety, metacognition
+
+## 0.4.0 — AGI Blueprint
+- docs/AGI_BLUEPRINT.md original design synthesis with honest limits
+- Configurator/executive, options framework, consolidation/replay,
+  cost critic with intrinsic floor, generalisation EvalCards/frontier,
+  learning-progress curiosity, independent verification,
+  compute-optimal test-time allocation, cognitive map, continual metrics
+- BlueprintAgent integration + demo + benchmark; tests expanded
