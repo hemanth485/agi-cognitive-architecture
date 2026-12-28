@@ -19,6 +19,8 @@ foundations and honest limitations.
 | Persist memory across runs | [PERSISTENCE.md](PERSISTENCE.md) + `examples/persistence_demo.py` |
 | Inspect traces / audit | [OBSERVABILITY.md](OBSERVABILITY.md), [DASHBOARD.md](DASHBOARD.md) |
 | Check the evidence | [RESEARCH.md](RESEARCH.md), [benchmarks](../benchmarks/README.md), [ROADMAP.md](ROADMAP.md) |
+| Get a short answer | [FAQ.md](FAQ.md) — is this AGI, API keys, production use, safety, citing |
+| Decode a term | [GLOSSARY.md](GLOSSARY.md) — every architecture term as used in this repo |
 | Contribute | [CONTRIBUTING.md](../CONTRIBUTING.md), [COMMUNITY.md](COMMUNITY.md) |
 
 ## Architecture at a glance
@@ -96,8 +98,16 @@ and internal dependencies.
 | [OBSERVABILITY.md](OBSERVABILITY.md) | Tracing spans, secret redaction, hash-chained audit trail |
 | [DASHBOARD.md](DASHBOARD.md) | Static local dashboard, vector memory and RAG |
 | [RESEARCH.md](RESEARCH.md) | Cited foundations (ACT-R/Soar, Global Workspace, predictive processing, CLS, Dyna, curiosity, LLM-agent patterns) and limitations |
+| [FAQ.md](FAQ.md) | Short honest answers: is this AGI, LLM comparison, API keys, production use, benchmarks, safety, citing, contributing |
+| [GLOSSARY.md](GLOSSARY.md) | Architecture terms (workspace, impasse, consolidation, firewall, RAG, …) as used here, each linked to its module/doc |
+| [ABLATIONS.md](ABLATIONS.md) | Retrieval (vector/BM25/hybrid) and firewall on/off ablation studies |
+| [PERFORMANCE.md](PERFORMANCE.md) | Retrieval scaling/latency checks |
+| [SAFETY_EVAL.md](SAFETY_EVAL.md) | Prompt-injection/tool-firewall evaluation, including known gaps |
 | [ROADMAP.md](ROADMAP.md) | What is done, what is next, by version |
+| [RELEASE.md](RELEASE.md) | Release checklist and version consistency |
+| [RELEASE_NOTES_0.5.0.md](RELEASE_NOTES_0.5.0.md) | 0.5.0 release notes: what shipped, evidence, known limits |
 | [COMMUNITY.md](COMMUNITY.md) | Issues, proposals and benchmark-result contributions |
+| [INDEX.md](INDEX.md) | This index: reading paths, architecture at a glance, repository map |
 | [Examples](../examples/README.md) | Runnable offline demos (`PYTHONPATH=src python examples/<name>.py`) |
 | [Benchmarks](../benchmarks/README.md) | Reproducible narrow benchmarks and results |
 | [CHANGELOG.md](../CHANGELOG.md) | Release history |
@@ -127,8 +137,7 @@ python3 scripts/generate_module_catalogue.py --check   # verify (CI-friendly)
 
 A brand-new module appears under "Other / uncategorised" and the test
 suite fails until it is placed in `CATEGORIES` in the generator, so
-the catalogue cannot silently drift from the source.
-| [PERFORMANCE.md](PERFORMANCE.md) | Retrieval scaling/latency checks |
-| [RELEASE.md](RELEASE.md) | Release checklist and version consistency |
-| [SAFETY_EVAL.md](SAFETY_EVAL.md) | Prompt-injection/tool-firewall evaluation |
-| [ABLATIONS.md](ABLATIONS.md) | Retrieval (vector/BM25/hybrid) and firewall on/off ablation studies |
+the catalogue cannot silently drift from the source. Likewise,
+`tests/test_docs_complete.py` fails if any `docs/*.md` file is not
+linked from this index, so a new document cannot silently go
+undiscoverable — add its row above when you add the file.
