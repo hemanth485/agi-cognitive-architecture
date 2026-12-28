@@ -71,7 +71,7 @@ CATEGORIES: dict[str, tuple[str, ...]] = {
         "llm", "llm_backend", "tools", "tool_agent", "tool_firewall",
     ),
     "Safety, observability & evaluation": (
-        "safety", "tracing", "evaluation", "benchmarks",
+        "safety", "safety_eval", "tracing", "evaluation", "benchmarks",
         "environments", "trajectory",
     ),
     "Social": (

@@ -11,7 +11,7 @@ each module docstring, falling back to the first documented public
 class/function. Start from the [documentation index](INDEX.md) for
 narrative guides; this page is the reference map.
 
-**67 modules · 6,193 lines of Python** · undocumented so far: `metacognition`, `planner`
+**68 modules · 6,962 lines of Python** · undocumented so far: `metacognition`, `planner`
 
 ## Integration & entry points (8)
 
@@ -113,7 +113,7 @@ narrative guides; this page is the reference map.
 | [`agi_core.tool_firewall`](../src/agi_core/tool_firewall.py) | Tool firewall: LLM proposes, policy decides. | `ToolPolicy`, `Decision`, `ToolFirewall` | — | 87 |
 | [`agi_core.tools`](../src/agi_core/tools.py) | Tool use: registry, schema validation, sandboxed execution, audit log. | `Tool`, `ToolCall`, `ToolRegistry`, `default_tools` | — | 75 |
 
-## Safety, observability & evaluation (6)
+## Safety, observability & evaluation (7)
 
 | Module | Summary | Public API | Depends on | Lines |
 |---|---|---|---|---:|
@@ -121,6 +121,7 @@ narrative guides; this page is the reference map.
 | [`agi_core.environments`](../src/agi_core/environments.py) | Toy environments for evaluation: gridworld, bandit, blocks-lite. | `GridWorld`, `MultiArmedBandit` | — | 36 |
 | [`agi_core.evaluation`](../src/agi_core/evaluation.py) | Evaluation harness: narrow, honest, reproducible capability tests. | `EvalResult`, `EvalSuite`, `eval_memory_recall`, `eval_gridworld_planning`, `eval_calibration`, `default_suite` | `environments`, `memory`, `search` | 69 |
 | [`agi_core.safety`](../src/agi_core/safety.py) | Declarative safety policy: deny/require-approval patterns. (from `PolicyRule`; no module docstring yet) | `SafetyLayer`, `PolicyRule`, `PolicyEngine` | — | 44 |
+| [`agi_core.safety_eval`](../src/agi_core/safety_eval.py) | Safety evaluation suite: prompt-injection-style tool proposals. | `default_policies`, `ToolProposal`, `FirewallCase`, `RedactionCase`, `CaseResult`, `SafetyEvalReport`, `run_firewall_case`, `run_redaction_case`, `run_safety_eval`, `format_report`, `default_firewall_cases`, `default_redaction_cases`, `main` | `tool_firewall`, `tracing` | 769 |
 | [`agi_core.tracing`](../src/agi_core/tracing.py) | Agent observability: spans, audit events, redaction. | `redact`, `Span`, `Tracer` | — | 87 |
 | [`agi_core.trajectory`](../src/agi_core/trajectory.py) | Trajectory logging and budgets: auditable agent runs. | `Step`, `Trajectory` | — | 34 |
 

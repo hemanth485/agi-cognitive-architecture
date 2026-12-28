@@ -126,3 +126,6 @@ python3 scripts/generate_module_catalogue.py --check   # verify (CI-friendly)
 A brand-new module appears under "Other / uncategorised" and the test
 suite fails until it is placed in `CATEGORIES` in the generator, so
 the catalogue cannot silently drift from the source.
+| [PERFORMANCE.md](PERFORMANCE.md) | Retrieval scaling/latency checks |
+| [RELEASE.md](RELEASE.md) | Release checklist and version consistency |
+| [SAFETY_EVAL.md](SAFETY_EVAL.md) | Prompt-injection/tool-firewall evaluation |
